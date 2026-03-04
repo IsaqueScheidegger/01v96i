@@ -1,343 +1,780 @@
-﻿body, html {
-	height:100%;
-	padding:0;
-	margin:0;
+﻿body,
+html {
+	height: 100%;
+	padding: 0;
+	margin: 0;
 }
 
 body {
-	font-family:Segoe UI, Calibri, Sans-Serif;
-	font-size:16pt;
-	color:#fff;
-	
-	background-color:#13222d;
-	
+	font-family: Segoe UI, Calibri, Sans-Serif;
+	font-size: 16pt;
+	color: #fff;
+
+	background-color: #1a1a1a;
+
 	/* disable selection */
 	-webkit-user-select: none;
 	-moz-user-select: none;
 	-ms-user-select: none;
 	user-select: none;
 
-    /* native fast clicks on Metro IE */
-    -ms-touch-action: none;
+	/* native fast clicks on Metro IE */
+	-ms-touch-action: none;
 }
 
 #wrapper {
-	padding:10px 0.5%;
-	height:97%;
-	height:calc(100% - 20px);
-	min-width:750px;
+	padding: 10px 0.5%;
+	height: 97%;
+	height: calc(100% - 20px);
+	min-width: 0 !important;   /* Remove a trava de 750px */
+        width: 100% !important;    /* Ocupa só a tela real */
+        padding: 0 !important;     /* Remove margens extras */
+        margin: 0 !important;
+        overflow: hidden !important; /* Esconde rolagem da página fundo */
 }
 
 #top {
-	border-bottom:1px solid #fff;
-	margin:0 -0.5%;
-	position:relative;
+	border-bottom: 1px solid #fff;
+	margin: 0 -0.5%;
+	position: relative;
 }
 
 #headline {
-	font-family:Segoe UI Semilight, Calibri, Sans-Serif;
-	font-size:175%;
-	float:right;
-	margin-right:1em;
-	margin-top:-8px;
-}
-
-@media screen and (max-width:920px) {
-    #headline {
-        display:none;
-    }
+	font-family: Segoe UI Semilight, Calibri, Sans-Serif;
+	font-size: 175%;
+	float: right;
+	margin-right: 1em;
+	margin-top: -8px;
 }
 
 #navi {
-	list-style-type:none;
-	margin:0;
-	margin-top:1em;
-	margin-left:.5em;
-	padding:0;
-	min-height:52px;
+	list-style-type: none;
+	margin: 0;
+	margin-top: 1em;
+	margin-left: .5em;
+	padding: 0;
+	min-height: 52px;
 }
 
-#navi.hidden > li {
-	display:none;
+#navi.hidden>li {
+	display: none;
 }
 
-#navi > li {
-	display:inline-block;
-	cursor:pointer;
-	margin:0 1px;
-	padding:10px 15px;
-	-webkit-tap-highlight-color: rgba(0,0,0,0);
+#navi>li {
+	display: inline-block;
+	cursor: pointer;
+	margin: 0 1px;
+	padding: 10px 15px;
+	-webkit-tap-highlight-color: rgba(0, 0, 0, 0);
 }
 
-#navi > li.active {
-	border:1px solid #fff;
-	border-bottom:none;
-	background:#13222d;
-	position:relative;
-	top:1px;
-	line-height:29px;
-	padding:11px 14px;
+#navi>li.active {
+	border: 1px solid #fff;
+	border-bottom: none;
+	background: #1a1a1a;
+	position: relative;
+	top: 1px;
+	line-height: 29px;
+	padding: 11px 14px;
 }
 
 #content {
-	padding-top:1.5em;
-	height:80%;
-	height:calc(100% - 100px);
-	overflow:auto;
-	white-space:nowrap;
+	padding-top: 1.5em;
+	height: 80%;
+	height: calc(100% - 100px);
+	overflow: auto;
+	white-space: nowrap;
+	display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important; /* PROIBIDO quebrar linha ou encavalar */
+    
+    /* --- CONTROLE A DISTÂNCIA AQUI --- */
+    gap: 30px !important; /* Aumente para afastar, diminua para juntar */
+    
+    overflow-x: auto !important; /* Permite rolar para o lado */
+    align-items: flex-start !important;
+    
+	/* Configuração de Rolagem */
+    overflow-y: hidden !important;
+    width: 100vw !important; /* Força largura da tela cheia (Viewport Width) */
+    max-width: 100vw !important;
+    
+    /* Espaçamento interno para não cortar o último fader */
+    padding: 20px 20px 80px 20px !important; /* O 80px embaixo ajuda a não cortar a sombra */
+    
+    /* Rolagem nativa do celular */
+    -webkit-overflow-scrolling: touch; 
+    overscroll-behavior-x: contain; /* Evita que arraste a página inteira */
 }
 
 .tabcontent {
-	height:100%;
-	display:none;
-	text-align:center;
+	display: none;
+	text-align: center;
 }
 
 .tabcontent-dynamic {
-    height:auto;
-    text-align:left;
-    white-space:normal
+	height: auto;
+	text-align: left;
+	white-space: normal
 }
 
 .control {
-	width:5.2%;
-	max-width:100px;
-	height:100%;
-	margin-right:0.7%;
-	display:inline-block;
-	text-align:center;
-	position:relative;
-	-webkit-tap-highlight-color: rgba(0,0,0,0); 
+	align-items: center !important; /* O SEGREDO: Alinha tudo no centro horizontal */
+	width: 5.2%;
+	max-width: 100px;
+	height: 100%;
+	margin-right: 0.7%;
+	display: inline-block;
+	text-align: center;
+	position: relative;
+	-webkit-tap-highlight-color: rgba(0, 0, 0, 0);
+	flex: 0 0 auto !important; /* 0=Não cresce, 0=NÃO ENCOLHE, auto=Tamanho base */
+    
+    /* --- CONTROLE A LARGURA DO CANAL AQUI --- */
+    width: 80px !important;    
+    min-width: 80px !important; /* Garante que nunca fique menor que isso */
 }
 
 .control:last-child {
-	margin-right:0;
+	margin-right: 0;
 }
 
-.on-button {
-	width:80%;
-	margin:auto;
-	border:1px solid #fff;
-	background-color:#116284;
-	padding:8px 4px;
-	cursor:pointer;
+/* 1. ESTADO LIGADO (PADRÃO) 
+   Como seu código remove 'control-disabled' quando liga, 
+   o estado natural do botão deve ser o AZUL ACESO. */
+.control .on-button {
+	/* Forma e Tamanho */
+	width: 44px !important;
+	height: 44px !important;
+	border-radius: 50% !important;
+	margin: 10px auto !important;
+	/* Centraliza */
+
+	/* Cor e Brilho (AZUL NEON) */
+	background: linear-gradient(135deg, #60a5fa, #2563eb) !important;
+	color: #fff !important;
+	border: none !important;
+	box-shadow: 0 0 15px rgba(59, 130, 246, 0.6) !important;
+
+	/* Texto e Alinhamento */
+	display: flex !important;
+	align-items: center;
+	justify-content: center;
+	font-size: 10px;
+	font-weight: bold;
+	cursor: pointer;
+	transition: all 0.2s ease;
+}
+
+/* 2. ESTADO DESLIGADO 
+   Seu JS adiciona a classe .control-disabled na div pai (.control).
+   Quando isso acontece, forçamos o botão a ficar CINZA. */
+.control.control-disabled .on-button {
+	/* Cor Apagada (CINZA FOSCO) */
+	background: #222 !important;
+	color: #666 !important;
+	border: 2px solid #333 !important;
+	box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.5) !important;
+	/* Sombra para dentro */
+	transform: none !important;
+}
+
+/* Hover (Efeito ao passar o mouse) */
+.control:not(.control-disabled) .on-button:hover {
+	transform: scale(1.1);
+	box-shadow: 0 0 20px rgba(59, 130, 246, 0.8) !important;
+}
+
+.on-button,
+.channel .on-button {
+	width: 50px;
+	height: 50px;
+	border-radius: 50%;
+	border: 2px solid #444;
+	background: linear-gradient(to bottom, #2a2a2a, #1a1a1a);
+	margin-top: 15px;
+	cursor: pointer;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 10px;
+	font-weight: bold;
+	transition: all 0.2s ease;
+	touch-action: manipulation;
 }
 
 .group {
-    height:1px;
-    margin-top:8px;
+	height: 1px;
+	margin-top: 8px;
 }
 
 .fader {
-	width:75%;
-	margin:.5em auto;
-	position:relative;
-	height:300px;
-	min-height:150px;
-	height:calc(100% - 210px);
+	width: 75%;
+	margin: .5em auto;
+	position: relative;
+	height: 300px;
+	min-height: 150px;
+	height: calc(100% - 210px);
 }
 
 .fader-bar {
-	margin:auto;
-	width:35%;
-	height:85%;
-	border:1px solid #fff;
-	position:relative;
-	top:7.5%;
+    position: relative !important;
+    width: 60px !important;
+    height: 350px !important;
+    background: linear-gradient(to bottom, #2a2a2a 0%, #1a1a1a 100%) !important;
+    border-radius: 8px !important;
+    border: 2px solid #333 !important;
+    box-shadow: inset 0 2px 8px rgba(0,0,0,0.5) !important;
 }
 
 .fader-background {
-	position:absolute;
-	top:2px;
-	left:2px;
-	right:2px;
-	bottom:2px;
-	background-image:url(../img/fader-level.svg);
-	background-size:auto 100%;
-	background-repeat:repeat-x;
+	position: absolute;
+	top: 2px;
+	left: 2px;
+	right: 2px;
+	bottom: 2px;
+	background-image: url(../img/fader-level.svg);
+	background-size: auto 100%;
+	background-repeat: repeat-x;
 }
 
-.fader-level {
-	position:absolute;
-	top:1px;
-	left:1px;
-	right:1px;
-	max-height:calc(100% - 2px);
-	background-color:#13222d;
-    transition:all 0.2s;
-}
 
-.fader-handle {
-	width:100%;
-	height:15%;
-	position:absolute;
-	top:0;
-	left:0;
-	background-color:rgba(26,26,26,0.95);
-	border:1px solid #fff;
-	cursor:pointer;
-	
-	/* hardware acceleration */
-	-webkit-transform:translate3d(0, 0, 0);
-	-moz-transform:translate3d(0, 0, 0);
-	-ms-transform:translate3d(0, 0, 0);
-	transform:translate3d(0, 0, 0);
+/* Garante que o fader-bar seja relativo */
+.fader-bar {
+    position: relative !important;
 }
 
 .fader-handle-sum {
-	background-color:rgba(121,8,8,0.95);
+	background-color: rgba(121, 8, 8, 0.95);
 }
 
 .fader-biglabel {
-	font-size:125%;
-	font-weight:bold;
+	font-size: 125%;
+	font-weight: bold;
 }
 
 .fader-label {
-	font-size:60%;
-	margin-bottom:1em;
-    text-overflow: ellipsis;
-    overflow: hidden;
+	font-size: 60%;
+	margin-bottom: 1.1em;
+	text-overflow: ellipsis;
+	overflow: hidden;
+	text-align: center;
 }
 
 .fader-settings {
-	display:inline-block;
-	border:1px solid #fff;
-	padding:6px 13px 8px 13px;
-	border-radius:40px;
-	cursor:pointer;
+	display: inline-block;
+	border: 1px solid #fff;
+	padding: 6px 13px 8px 13px;
+	border-radius: 40px;
+	cursor: pointer;
 }
 
 .fader-settings:hover {
-	color:#ddd;
-	border-color:#ddd;
+	color: #ddd;
+	border-color: #ddd;
 }
 
 .control-disabled {
-	opacity:0.6;
-}
-
-.control-disabled > .on-button {
-	background-color:transparent;
+	opacity: 0.6;
 }
 
 .dialog {
-	position:absolute;
-	left:0;
-	right:0;
-	top:100px;
-	bottom:0;
-	min-height:200px;
-	background-color:#116284;
-	border-top:50px solid #13222d;
-	border-bottom:150px solid #13222d;
-	overflow:auto;
-	z-index:1000;
-	vertical-align:middle;
+	position: absolute;
+	left: 0;
+	right: 0;
+	top: 100px;
+	bottom: 0;
+	min-height: 200px;
+	background-color: #116284;
+	border-top: 50px solid #13222d;
+	border-bottom: 150px solid #13222d;
+	overflow: auto;
+	z-index: 1000;
+	vertical-align: middle;
 }
 
 .dialog-content {
-	padding:20px;
-	height:calc(100% - 40px);
+	padding: 20px;
+	height: calc(100% - 40px);
 }
 
 .dialog-spacer {
-	height:30%;
+	height: 30%;
 }
 
 .dialog-center {
-	text-align:center;
+	text-align: center;
 }
 
 .loading-animation {
-	background-image:url(../img/loading.gif);
-	background-size:100% 100%;
-	width:110px;
-	height:10px;
-	margin:10px auto;
+	background-image: url(../img/loading.gif);
+	background-size: 100% 100%;
+	width: 110px;
+	height: 10px;
+	margin: 10px auto;
 }
 
 .dialog-headline {
-	font-family:Segoe UI Semilight, Calibri, Sans-Serif;
-	font-size:250%;
-	text-align:left;
-	margin-top:0;
+	font-family: Segoe UI Semilight, Calibri, Sans-Serif;
+	font-size: 250%;
+	text-align: left;
+	margin-top: 0;
 }
 
 .dialog-subheadline {
-	font-size:30%;
+	font-size: 30%;
 }
 
 #error-dialog {
-	background-color:#ee0000;
-	z-index:1001;
-	display:none;
+	background-color: #ee0000;
+	z-index: 1001;
+	display: none;
 }
 
 #error-dialog-reload {
-	font-size:500%;
-	cursor:pointer;
-	margin-top:0;
+	font-size: 500%;
+	cursor: pointer;
+	margin-top: 0;
 }
 
 /* configuration */
 h2 {
-    font-family:Segoe UI, Calibri, Sans-Serif;
-    font-size:18pt;
-    font-weight:normal;
+	font-family: Segoe UI, Calibri, Sans-Serif;
+	font-size: 18pt;
+	font-weight: normal;
 }
 
-.grid-3 > div {
-    display:inline-block;
-    width:32.5%;
-    padding:10px;
-    padding-top:0;
-    -moz-box-sizing:border-box;
-    -webkit-box-sizing:border-box;
-    box-sizing:border-box;
-    vertical-align:top;
+.grid-3>div {
+	display: inline-block;
+	width: 32.5%;
+	padding: 10px;
+	padding-top: 0;
+	-moz-box-sizing: border-box;
+	-webkit-box-sizing: border-box;
+	box-sizing: border-box;
+	vertical-align: top;
 }
 
 .small {
-    font-size:80%;
+	font-size: 80%;
 }
 
 .center {
-    text-align:center;
-    margin:auto;
+	text-align: center;
+	margin: auto;
 }
 
-textarea, input, button {
-    font-family:Segoe UI, Calibri, Sans-Serif;
-    font-size:12pt;
-    color:#fff;
-    background-color:#13222d;
-    padding:8px;
-    -moz-box-sizing:border-box;
-    -webkit-box-sizing:border-box;
-    box-sizing:border-box;
-    border:1px solid #fff;
+textarea,
+input,
+button {
+	font-family: Segoe UI, Calibri, Sans-Serif;
+	font-size: 12pt;
+	color: #fff;
+	background-color: #13222d;
+	padding: 8px;
+	-moz-box-sizing: border-box;
+	-webkit-box-sizing: border-box;
+	box-sizing: border-box;
+	border: 1px solid #fff;
 }
 
 button {
-    padding:10px 15px;
+	padding: 10px 15px;
 }
 
 #configuration label {
-    display:inline-block;
-    width:15%;
-    text-align:center;
+	display: inline-block;
+	width: 15%;
+	text-align: center;
 }
 
 #configuration input {
-    width:80%;
+	width: 80%;
 }
 
 #configuration textarea {
-    width:100%;
-    height:300px;
+	width: 100%;
+	height: 300px;
 }
 
 #configuration p {
-    margin:.5em 0;
+	margin: .5em 0;
 }
+
+
+/* =====================================================
+   CSS OTIMIZADO FINAL - 01v96 Remote
+   Cole este código NO FINAL do client/css/main.css
+   
+   Remove o que você adicionou antes e use APENAS este!
+   ===================================================== */
+
+/* ===== RESET E CONTAINER PRINCIPAL ===== */
+* {
+	box-sizing: border-box;
+}
+
+body {
+	overflow-x: hidden;
+}
+
+/* Container dos canais */
+#content {
+	padding: 20px 10px;
+}
+
+/* ==============================================
+   1. O METER COLORIDO (Que pula com o som)
+   ============================================== */
+.meter-fill {
+    position: absolute !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    
+    /* O degradê do áudio */
+    background: linear-gradient(to top, 
+        #00ff00 0%,    /* Verde base */
+        #88ff00 40%,   /* Verde claro */
+        #ffff00 70%,   /* Amarelo */
+        #ff8800 85%,   /* Laranja */
+        #ff0000 100%   /* Vermelho pico */
+    ) !important;
+    
+    opacity: 0.85 !important;
+    z-index: 2 !important; /* Fica na frente do fundo preto */
+    border-radius: 6px !important;
+    pointer-events: none !important; /* O clique passa reto por ele */
+    
+    /* Animação suave para não parecer "travado" */
+    transition: height 0.08s linear !important;
+}
+
+/* ==============================================
+   2. O RASTRO DO FADER (Sombra azul do botão)
+   ============================================== */
+.fader-level {
+    position: absolute !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    
+    /* SEGREDO: Cor super transparente para não tampar o meter */
+    background: rgba(255, 255, 255, 0.03) !important; 
+    
+    z-index: 3 !important; /* Fica na frente do meter */
+    border-radius: 6px !important;
+    pointer-events: none !important;
+}
+
+/* ==============================================
+   3. O BOTÃO DO FADER (Handle/Knob)
+   ============================================== */
+.fader-handle {
+    position: absolute !important;
+    left: 50% !important;
+    width: 54px !important;
+    height: 40px !important;
+    transform: translateX(-50%) !important;
+    background: linear-gradient(to bottom, #4a4a4a 0%, #2a2a2a 100%) !important;
+    border: 2px solid #666 !important;
+    border-radius: 4px !important;
+    cursor: grab !important;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5) !important;
+    transition: box-shadow 0.15s ease !important;
+    touch-action: none !important;
+    z-index: 100 !important; /* Sempre no topo de tudo */
+}
+
+.fader-handle:active {
+    cursor: grabbing !important;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.8), 0 0 0 2px rgba(74, 158, 255, 0.5) !important;
+}
+
+.fader-handle::before {
+    content: '' !important;
+    position: absolute !important;
+    left: 50% !important;
+    top: 50% !important;
+    transform: translate(-50%, -50%) !important;
+    width: 40px !important;
+    height: 4px !important;
+    background: #666 !important;
+    border-radius: 2px !important;
+    pointer-events: none !important;
+}
+
+/* Garante que o fader-bar seja relativo */
+.fader-bar {
+    position: relative !important;
+    background: #111 !important; /* Fundo escuro pro meter brilhar */
+    overflow: hidden !important;
+    border-radius: 6px !important;
+}
+
+/* ===== ESTRUTURA DO CANAL ===== */
+.fader {
+	display: flex !important;
+	flex-direction: column !important;
+	align-items: center !important;
+	min-width: 85px !important;
+	padding: 0 5px !important;
+	-webkit-user-select: none;
+	user-select: none;
+	position: relative !important;
+    height: 100% !important; 
+}
+
+.fader-background {
+	position: absolute !important;
+	top: 0 !important;
+	left: 0 !important;
+	right: 0 !important;
+	bottom: 0 !important;
+	background: transparent !important;
+	border-radius: 6px !important;
+}
+
+.fader-handle:active {
+    cursor: grabbing !important;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.8), 0 0 0 2px rgba(74, 158, 255, 0.5) !important;
+}
+
+/* Linha decorativa no handle */
+.fader-handle::before {
+    content: '' !important;
+    position: absolute !important;
+    left: 50% !important;
+    top: 50% !important;
+    transform: translate(-50%, -50%) !important;
+    width: 40px !important;
+    height: 4px !important;
+    background: #666 !important;
+    border-radius: 2px !important;
+    pointer-events: none !important;
+}
+
+/* ===== MARCADORES DE DB ===== */
+.db-markers {
+    position: absolute !important;
+    right: -45px !important;
+    top: 0 !important;
+    height: 100% !important;
+    width: 40px !important;
+    pointer-events: none !important;
+    z-index: 10 !important;
+}
+
+.db-marker {
+    position: absolute !important;
+    right: 0 !important;
+    font-size: 10px !important;
+    color: #888 !important;
+    font-weight: bold !important;
+    display: flex !important;
+    align-items: center !important;
+    height: 20px !important;
+    white-space: nowrap !important;
+}
+
+.db-marker::before {
+	content: '' !important;
+	display: block !important;
+	width: 8px !important;
+	height: 1px !important;
+	background: #555 !important;
+	margin-right: 4px !important;
+}
+
+.db-marker[data-db="+10"] { top: 0% !important; }
+.db-marker[data-db="5"] { top: 11.11% !important; }
+.db-marker[data-db="0"] { 
+    top: 22.22% !important; 
+    color: #4a9eff !important; 
+    font-size: 11px !important; 
+    font-weight: 900 !important;
+}
+.db-marker[data-db="-5"] { top: 33.33% !important; }
+.db-marker[data-db="-10"] { top: 44.44% !important; }
+.db-marker[data-db="-15"] { top: 55.55% !important; }
+.db-marker[data-db="-20"] { top: 66.66% !important; }
+.db-marker[data-db="-30"] { top: 77.77% !important; }
+.db-marker[data-db="-40"] { top: 88.88% !important; }
+.db-marker[data-db="-50"] { top: 94.44% !important; }
+.db-marker[data-db="-∞"] { 
+    top: 100% !important; 
+    transform: translateY(-100%) !important; 
+    color: #ff4444 !important;
+    font-weight: 900 !important;
+}
+
+.db-marker[data-db="0"] {
+	top: 22.22% !important;
+	color: #4a9eff !important;
+	font-size: 11px !important;
+	font-weight: 900 !important;
+}
+
+.db-marker[data-db="-5"] {
+	top: 33.33% !important;
+}
+
+.db-marker[data-db="-10"] {
+	top: 44.44% !important;
+}
+
+.db-marker[data-db="-15"] {
+	top: 55.55% !important;
+}
+
+.db-marker[data-db="-20"] {
+	top: 66.66% !important;
+}
+
+.db-marker[data-db="-30"] {
+	top: 77.77% !important;
+}
+
+.db-marker[data-db="-40"] {
+	top: 88.88% !important;
+}
+
+.db-marker[data-db="-50"] {
+	top: 94.44% !important;
+}
+
+.db-marker[data-db="-∞"] {
+	top: 100% !important;
+	transform: translateY(-100%) !important;
+	color: #ff4444 !important;
+	font-weight: 900 !important;
+}
+
+/* ===== LINHAS DE REFERÊNCIA ===== */
+.fader-track-line {
+    position: absolute !important;
+    left: 5px !important;
+    right: 5px !important;
+    height: 1px !important;
+    background: rgba(255, 255, 255, 0.1) !important;
+    pointer-events: none !important;
+    z-index: 1 !important;
+}
+
+.fader-track-line.zero { 
+    background: rgba(74, 158, 255, 0.3) !important; 
+    height: 2px !important;
+    box-shadow: 0 0 4px rgba(74, 158, 255, 0.3) !important;
+}
+
+
+/* ===== LABELS DO FADER ===== */
+.fader-biglabel {
+	font-size: 14px !important;
+	color: #4a9eff !important;
+	font-weight: bold !important;
+	margin-bottom: 5px !important;
+	text-align: center !important;
+	order: 0 !important;
+}
+
+.fader-label {
+	font-size: 11px !important;
+	color: #888 !important;
+	margin-top: 10px !important;
+	text-align: center !important;
+	font-family: 'Courier New', monospace !important;
+	order: 1 !important;
+}
+
+/* =========================================
+   VU METER COLORIDO (Estilo Yamaha)
+   ========================================= */
+
+.meter-fill {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%; /* Enche a largura do trilho */
+    height: 0%;  /* Começa zerado */
+    
+    /* O DEGRADÊ MÁGICO: Verde -> Amarelo -> Vermelho */
+    background: linear-gradient(to top, 
+        #00ff00 0%,   /* Verde na base */
+        #00ff00 60%,  /* Verde até 60% */
+        #ffff00 80%,  /* Amarelo */
+        #ff0000 100%  /* Vermelho no topo */
+    );
+    
+    opacity: 0.6; /* Transparência para ver as linhas atrás */
+    z-index: 1;   /* Fica atrás do botão (que geralmente é z-index 10) */
+    transition: height 0.05s linear; /* Animação suave mas rápida */
+    border-radius: 4px;
+}
+
+.fader-bar {
+    overflow: visible !important; 
+    position: relative !important;
+    background: #000 !important; /* Fundo preto pro meter aparecer */
+    z-index: 1;
+}
+
+
+
+/* ===== ESPAÇAMENTO MOBILE ===== */
+
+@media (max-width: 768px) {
+    /* Aumenta espaço entre faders */
+    .fader,
+    .channel {
+        margin: 0 15px !important;
+        padding: 0 5px !important;
+    }
+    
+    /* Container com gap */
+    .tabcontent-dynamic,
+    .channels-container,
+    #content {
+        gap: 15px !important;
+        padding: 15px 10px !important;
+    }
+    
+    /* Reduz altura para caber melhor */
+    .fader-bar {
+        height: 280px !important;
+    }
+    
+    /* Botão ON menor */
+    .on-button {
+        width: 42px !important;
+        height: 42px !important;
+        margin: 10px 0 !important;
+    }
+}
+
+/* A Régua Lateral */
+.db-ruler {
+    position: absolute;
+    right: -25px; /* Joga os números pra direita */
+    top: 0; height: 100%; width: 20px;
+    pointer-events: none;
+    z-index: 5;
+}
+
+.db-mark {
+    position: absolute;
+    right: 0;
+    font-size: 9px;
+    color: #666;
+    font-family: monospace;
+    transform: translateY(-50%);
+    white-space: nowrap;
+}
+
+/* Destaque para o 0dB */
+.db-mark:nth-child(2) {
+    color: #3b82f6; /* Azul */
+    font-weight: bold;
+    font-size: 10px;
+}
+
